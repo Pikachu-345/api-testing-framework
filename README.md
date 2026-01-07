@@ -1,36 +1,165 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# API Tester - REST API Client
 
-## Getting Started
+A powerful REST API client application similar to Postman, built with Next.js 14+, TypeScript, MikroORM, PostgreSQL, and Tailwind CSS.
 
-First, run the development server:
+![API Tester](https://via.placeholder.com/800x400?text=API+Tester+Screenshot)
+
+## Features
+
+- 🚀 **Send API Requests**: Support for GET, POST, PUT, DELETE, and PATCH methods
+- 📝 **Request Builder**: URL input, headers management, and JSON body editor with syntax highlighting
+- 📊 **Response Display**: Status codes with color coding, response headers, formatted JSON body, and response time
+- 📜 **Request History**: Automatically saves all requests to PostgreSQL database
+- 🔍 **Search & Filter**: Filter history by method, date range, or search by URL
+- ♾️ **Infinite Scroll**: Lazy loading with React Query for optimal performance
+- 🎨 **Modern UI**: Dark theme with smooth animations and responsive design
+- ⚡ **Caching**: React Query caching for frequently accessed history
+
+## Tech Stack
+
+- **Framework**: Next.js 14+ with App Router
+- **Language**: TypeScript
+- **Database**: PostgreSQL with MikroORM
+- **Styling**: Tailwind CSS
+- **State Management**: React Query (TanStack Query)
+- **HTTP Client**: Axios
+
+## Prerequisites
+
+- Node.js 18+
+- PostgreSQL 14+
+- npm or yarn
+
+## Setup Instructions
+
+### 1. Clone and Install Dependencies
+
+```bash
+cd api-test-framework
+npm install
+```
+
+### 2. Configure Database
+
+Create a PostgreSQL database:
+
+```sql
+CREATE DATABASE api_client;
+```
+
+Copy the environment example and configure your database connection:
+
+```bash
+# Create .env.local file with your database credentials
+echo "DATABASE_URL=postgresql://postgres:postgres@localhost:5432/api_client" > .env.local
+```
+
+### 3. Run Database Migrations
+
+```bash
+# Create initial migration
+npm run migration:create --initial
+
+# Apply migrations
+npm run migration:up
+```
+
+### 4. Start Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+d:/projects/api_test/
+├── src/
+│   ├── app/
+│   │   ├── api/
+│   │   │   ├── request/
+│   │   │   │   └── route.ts          # Execute HTTP requests
+│   │   │   └── history/
+│   │   │       ├── route.ts          # Paginated history list
+│   │   │       └── [id]/
+│   │   │           └── route.ts      # Single history item CRUD
+│   │   ├── components/
+│   │   │   ├── RequestForm.tsx       # Request builder UI
+│   │   │   ├── ResponseDisplay.tsx   # Response viewer
+│   │   │   ├── HistoryList.tsx       # History sidebar
+│   │   │   └── HistoryItem.tsx       # Single history entry
+│   │   ├── providers.tsx             # React Query provider
+│   │   ├── layout.tsx                # Root layout
+│   │   ├── page.tsx                  # Main page
+│   │   └── globals.css               # Global styles
+│   ├── entities/
+│   │   └── RequestHistory.entity.ts  # MikroORM entity
+│   ├── lib/
+│   │   ├── db/
+│   │   │   └── index.ts              # Database connection
+│   │   ├── hooks/
+│   │   │   └── useHistory.ts         # React Query hooks
+│   │   └── types.ts                  # TypeScript types
+│   └── migrations/                   # Database migrations
+├── mikro-orm.config.ts               # MikroORM configuration
+├── package.json
+├── tsconfig.json
+└── README.md
+```
 
-## Learn More
+## API Routes
 
-To learn more about Next.js, take a look at the following resources:
+| Method | Route | Description |
+|--------|-------|-------------|
+| POST | `/api/request` | Execute an HTTP request and save to history |
+| GET | `/api/history` | Fetch paginated history with filters |
+| GET | `/api/history/:id` | Get single history item details |
+| DELETE | `/api/history/:id` | Delete a history item |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Query Parameters for `/api/history`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `page` - Page number (default: 1)
+- `limit` - Items per page (default: 20, max: 50)
+- `method` - Filter by HTTP method (GET, POST, PUT, DELETE, PATCH)
+- `search` - Search by URL
+- `startDate` - Filter from date (ISO format)
+- `endDate` - Filter to date (ISO format)
 
-## Deploy on Vercel
+## Scripts
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run dev          # Start development server
+npm run build        # Build for production
+npm run start        # Start production server
+npm run lint         # Run ESLint
+npm run migration:create  # Create new migration
+npm run migration:up      # Apply pending migrations
+npm run migration:down    # Rollback last migration
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Usage
+
+1. **Send a Request**:
+   - Enter the API URL in the input field
+   - Select the HTTP method (GET, POST, PUT, DELETE, PATCH)
+   - Add headers if needed (key-value pairs)
+   - Add request body for POST/PUT/PATCH requests (JSON format)
+   - Click "Send" to execute the request
+
+2. **View Response**:
+   - Status code with color coding (green=2xx, blue=3xx, yellow=4xx, red=5xx)
+   - Response headers in a collapsible section
+   - Formatted JSON body with syntax highlighting
+   - Response time in milliseconds
+
+3. **Browse History**:
+   - All requests are automatically saved
+   - Use filters to find specific requests
+   - Click on a history item to load it into the form
+   - Delete unwanted history entries
+
+## License
+
+MIT

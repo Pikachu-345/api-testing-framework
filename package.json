@@ -6,22 +6,45 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "migration:initial": "mikro-orm migration:create --initial",
+    "migration:create": "mikro-orm migration:create",
+    "migration:up": "mikro-orm migration:up",
+    "migration:down": "mikro-orm migration:down"
+  },
+  "mikro-orm": {
+    "useTsNode": true,
+    "configPaths": [
+      "./mikro-orm.config.ts"
+    ]
   },
   "dependencies": {
+    "@mikro-orm/core": "^6.6.3",
+    "@mikro-orm/migrations": "^6.6.3",
+    "@mikro-orm/postgresql": "^6.6.3",
+    "@mikro-orm/reflection": "^6.6.3",
+    "@tanstack/react-query": "^5.90.16",
+    "axios": "^1.13.2",
+    "dotenv": "^17.2.3",
     "next": "16.1.1",
     "react": "19.2.3",
-    "react-dom": "19.2.3"
+    "react-dom": "19.2.3",
+    "react-syntax-highlighter": "^16.1.0",
+    "uuid": "^13.0.0"
   },
   "devDependencies": {
+    "@mikro-orm/cli": "^6.6.3",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/react-syntax-highlighter": "^15.5.13",
+    "@types/uuid": "^10.0.0",
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^9",
     "eslint-config-next": "16.1.1",
     "tailwindcss": "^4",
+    "ts-node": "^10.9.2",
     "typescript": "^5"
   }
 }

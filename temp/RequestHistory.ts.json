@@ -1,0 +1,130 @@
+{
+    "data": {
+        "_id": 0,
+        "properties": {
+            "id": {
+                "name": "id",
+                "kind": "scalar",
+                "primary": true,
+                "type": "uuid",
+                "array": false,
+                "runtimeType": "string"
+            },
+            "url": {
+                "name": "url",
+                "kind": "scalar",
+                "type": "text",
+                "getter": false,
+                "setter": false,
+                "array": false,
+                "runtimeType": "string"
+            },
+            "method": {
+                "name": "method",
+                "kind": "scalar",
+                "type": "varchar",
+                "length": 10,
+                "getter": false,
+                "setter": false,
+                "array": false,
+                "runtimeType": "string"
+            },
+            "headers": {
+                "name": "headers",
+                "kind": "scalar",
+                "type": "json",
+                "nullable": true,
+                "getter": false,
+                "setter": false,
+                "array": false,
+                "optional": true,
+                "runtimeType": "Record<string, string>"
+            },
+            "body": {
+                "name": "body",
+                "kind": "scalar",
+                "type": "json",
+                "nullable": true,
+                "getter": false,
+                "setter": false,
+                "array": false,
+                "optional": true,
+                "runtimeType": "unknown"
+            },
+            "response": {
+                "name": "response",
+                "kind": "scalar",
+                "type": "json",
+                "nullable": true,
+                "getter": false,
+                "setter": false,
+                "array": false,
+                "optional": true,
+                "runtimeType": "unknown"
+            },
+            "statusCode": {
+                "name": "statusCode",
+                "kind": "scalar",
+                "type": "int",
+                "nullable": true,
+                "getter": false,
+                "setter": false,
+                "array": false,
+                "optional": true,
+                "runtimeType": "number"
+            },
+            "responseTime": {
+                "name": "responseTime",
+                "kind": "scalar",
+                "type": "float",
+                "nullable": true,
+                "getter": false,
+                "setter": false,
+                "array": false,
+                "optional": true,
+                "runtimeType": "number"
+            },
+            "timestamp": {
+                "name": "timestamp",
+                "kind": "scalar",
+                "type": "datetime",
+                "getter": false,
+                "setter": false,
+                "array": false,
+                "runtimeType": "Date"
+            },
+            "errorMessage": {
+                "name": "errorMessage",
+                "kind": "scalar",
+                "type": "text",
+                "nullable": true,
+                "getter": false,
+                "setter": false,
+                "array": false,
+                "optional": true,
+                "runtimeType": "string"
+            }
+        },
+        "primaryKeys": [
+            "id"
+        ],
+        "filters": {},
+        "hooks": {},
+        "indexes": [],
+        "uniques": [],
+        "className": "RequestHistory",
+        "path": "./src/entities/RequestHistory.entity.ts",
+        "name": "RequestHistory",
+        "abstract": false,
+        "internal": true,
+        "constructorParams": [],
+        "toJsonParams": [],
+        "useCache": true,
+        "compositePK": false,
+        "simplePK": true,
+        "collection": "request_history"
+    },
+    "origin": "./src/entities/RequestHistory.entity.ts",
+    "hash": "98db80fb5367d67c8969b114cde1169a",
+    "version": "6.6.3"
+}
